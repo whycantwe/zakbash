@@ -213,7 +213,10 @@ def main():
         msg = "Update Instagram reels\n\n" + (
             f"Added: {', '.join(added)}\n" if added else ""
         ) + (f"Dropped: {', '.join(dropped)}\n" if dropped else "")
-        subprocess.run(["git", "add", HTML], check=True)
+        # SEEN_FILE must travel with the page: if it is left uncommitted, a
+        # fresh clone forgets which reels have rotated off and --merge would
+        # resurrect them.
+        subprocess.run(["git", "add", HTML, SEEN_FILE], check=True)
         subprocess.run(["git", "commit", "-q", "-m", msg], check=True)
         print("committed")
         if args.push:
